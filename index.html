@@ -4,12 +4,15 @@
 <body style="font-family:sans-serif;text-align:center;padding-top:3em;">
 <p>チャットへ移動しています…</p>
 <p id="msg"></p>
+<p style="margin-top:2em;"><a id="btn" href="#" style="display:inline-block;padding:1em 2em;font-size:1.2em;background:#4a6cf7;color:#fff;border-radius:8px;text-decoration:none;">チャットを開く</a></p>
+<p style="color:#666;font-size:0.9em;">自動で移動しない場合は、上のボタンを押してください</p>
 <script>
 (function(){
   var t = new URLSearchParams(location.search).get("t") || "";
   var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
   var dest = ok ? "hatch://thread/" + t : "hatch://search";
   if(!ok){ document.getElementById("msg").textContent = "宛先が不正なため、検索へ移動します"; }
+  document.getElementById("btn").href = dest;
   setTimeout(function(){ location.href = dest; }, 600);
 })();
 </script>
