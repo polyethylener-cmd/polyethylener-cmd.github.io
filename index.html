@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>チャットへ移動中…</title></head>
+<body style="font-family:sans-serif;text-align:center;padding-top:3em;">
+<p>チャットへ移動しています…</p>
+<p id="msg"></p>
+<script>
+(function(){
+  var t = new URLSearchParams(location.search).get("t") || "";
+  var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
+  var dest = ok ? "hatch://thread/" + t : "hatch://search";
+  if(!ok){ document.getElementById("msg").textContent = "宛先が不正なため、検索へ移動します"; }
+  setTimeout(function(){ location.href = dest; }, 600);
+})();
+</script>
+</body>
+</html>
